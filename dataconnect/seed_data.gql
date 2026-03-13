@@ -1,0 +1,98 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This is seed data and should only be run by authenticated users. This is safe to expose to all logged in users as it is for populating demo data.") {
+  user_insertMany(data: [
+    {
+      id: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      displayName: "Alice Smith",
+      email: "alice.smith@example.com",
+      createdAt: "2023-01-15T10:00:00Z"
+    },
+    {
+      id: "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+      displayName: "Bob Johnson",
+      email: "bob.johnson@example.com",
+      createdAt: "2023-01-16T11:00:00Z"
+    }
+  ])
+  project_insertMany(data: [
+    {
+      id: "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      name: "Designo Landing Page",
+      description: "Initial design for the company landing page.",
+      createdAt: "2023-01-20T09:30:00Z",
+      updatedAt: "2023-01-20T09:30:00Z",
+      ownerId: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+    },
+    {
+      id: "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+      name: "Designo Mobile App",
+      description: "Design mockups for the new mobile application.",
+      createdAt: "2023-02-01T14:00:00Z",
+      updatedAt: "2023-02-01T14:00:00Z",
+      ownerId: "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7"
+    }
+  ])
+  projectMember_insertMany(data: [
+    {
+      projectId: "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      userId: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      role: "ADMIN",
+      createdAt: "2023-01-20T09:35:00Z"
+    },
+    {
+      projectId: "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+      userId: "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+      role: "EDITOR",
+      createdAt: "2023-01-20T09:40:00Z"
+    },
+    {
+      projectId: "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+      userId: "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+      role: "ADMIN",
+      createdAt: "2023-02-01T14:05:00Z"
+    }
+  ])
+  designFile_insertMany(data: [
+    {
+      id: "e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+      name: "Homepage Mockup V1",
+      fileType: "Figma",
+      contentUrl: "https://example.com/designo-homepage-v1",
+      description: "First version of the homepage design.",
+      version: 1,
+      createdAt: "2023-01-25T10:00:00Z",
+      updatedAt: "2023-01-25T10:00:00Z",
+      projectId: "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8"
+    },
+    {
+      id: "f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+      name: "Mobile App Wireframes",
+      fileType: "Sketch",
+      contentUrl: "https://example.com/designo-mobile-wireframes",
+      description: "Basic wireframes for the mobile app screens.",
+      version: 1,
+      createdAt: "2023-02-05T11:30:00Z",
+      updatedAt: "2023-02-05T11:30:00Z",
+      projectId: "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9"
+    }
+  ])
+  comment_insertMany(data: [
+    {
+      id: "g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2",
+      content: "Looks great, let's move forward with this design!",
+      xPosition: 100.5,
+      yPosition: 200.0,
+      createdAt: "2023-01-26T09:00:00Z",
+      designFileId: "e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+      authorId: "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7"
+    },
+    {
+      id: "h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3",
+      content: "Consider a different color palette for the CTA buttons.",
+      xPosition: 350.0,
+      yPosition: 150.75,
+      createdAt: "2023-02-06T10:15:00Z",
+      designFileId: "f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+      authorId: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+    }
+  ])
+}

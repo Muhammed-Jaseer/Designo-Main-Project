@@ -1,0 +1,43 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+}
+
+type Project @table {
+  name: String!
+  description: String
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  owner: User!
+}
+
+type DesignFile @table {
+  name: String!
+  fileType: String!
+  contentUrl: String!
+  description: String
+  version: Int
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  project: Project!
+}
+
+type Comment @table {
+  content: String!
+  xPosition: Float!
+  yPosition: Float!
+  createdAt: Timestamp!
+  resolvedAt: Timestamp
+  designFile: DesignFile!
+  author: User!
+}
+
+type ProjectMember @table(key: ["project", "user"]) {
+  role: String!
+  createdAt: Timestamp!
+  lastAccessedAt: Timestamp
+  project: Project!
+  user: User!
+}
